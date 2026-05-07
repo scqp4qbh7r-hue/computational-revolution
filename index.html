@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Computational Revolution · A guide to where AI is and where it's going</title>
+    <meta
+      name="description"
+      content="An illustrated guide to the AI revolution — the power laws driving it, where we are now, and what compounding compute means for the next decade."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4ed8'/%3E%3Cpath d='M8 8h4v4H8zM8 14h4v4H8zM8 20h4v4H8zM14 11h4v4h-4zM14 17h4v4h-4zM20 8h4v4h-4zM20 14h4v4h-4zM20 20h4v4h-4z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#" class="brand" aria-label="Computational Revolution home">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="currentColor" opacity=".1" />
+          <g fill="currentColor">
+            <rect x="6" y="6" width="3.2" height="3.2" rx="0.5" />
+            <rect x="6" y="11.4" width="3.2" height="3.2" rx="0.5" opacity=".7" />
+            <rect x="6" y="16.8" width="3.2" height="3.2" rx="0.5" opacity=".5" />
+            <rect x="6" y="22.2" width="3.2" height="3.2" rx="0.5" opacity=".3" />
+            <rect x="11.4" y="9" width="3.2" height="3.2" rx="0.5" opacity=".5" />
+            <rect x="11.4" y="14.4" width="3.2" height="3.2" rx="0.5" />
+            <rect x="11.4" y="19.8" width="3.2" height="3.2" rx="0.5" opacity=".7" />
+            <rect x="16.8" y="6" width="3.2" height="3.2" rx="0.5" opacity=".7" />
+            <rect x="16.8" y="11.4" width="3.2" height="3.2" rx="0.5" opacity=".5" />
+            <rect x="16.8" y="16.8" width="3.2" height="3.2" rx="0.5" />
+            <rect x="22.2" y="9" width="3.2" height="3.2" rx="0.5" opacity=".3" />
+            <rect x="22.2" y="14.4" width="3.2" height="3.2" rx="0.5" opacity=".5" />
+            <rect x="22.2" y="19.8" width="3.2" height="3.2" rx="0.5" opacity=".8" />
+          </g>
+        </svg>
+        <span>Computational Revolution</span>
+      </a>
+      <nav class="header-nav">
+        <a href="#revolutions">Revolutions</a>
+        <a href="#history">History</a>
+        <a href="#powerlaws">Power laws</a>
+        <a href="#now">Now</a>
+        <a href="#future">2035</a>
+        <button data-theme-toggle aria-label="Toggle theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============== HERO ============== -->
+      <section class="hero">
+        <p class="eyebrow">A guide to where we are, and where we're going</p>
+        <h1>
+          The Industrial Revolution harnessed <em>energy</em>.
+          The Computational Revolution is harnessing <em>intelligence</em>.
+        </h1>
+        <p class="lede">
+          Steam, then electricity, then oil — each one reshaped what humans
+          could do by giving us more physical work for less effort. We are
+          midway through a second wave that does the same for cognitive work.
+          The curve this time is steeper, the doubling time shorter, and the
+          consequences will arrive faster than anyone is prepared for. Here
+          is the data, the history, and a forecast for the next decade.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#revolutions">Begin reading</a>
+          <a class="btn-ghost" href="#future">Skip to 2035</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <p class="stat-num">4–5×</p>
+            <p class="stat-label">Frontier training compute growth, per year, since 2010</p>
+            <p class="stat-source"><a href="https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year" target="_blank" rel="noopener">Epoch AI</a></p>
+          </div>
+          <div class="stat">
+            <p class="stat-num">~10<sup>10</sup>×</p>
+            <p class="stat-label">Total compute behind frontier models, 2012 → today</p>
+            <p class="stat-source"><a href="https://epoch.ai/data-insights/models-over-1e25-flop" target="_blank" rel="noopener">Epoch AI database</a></p>
+          </div>
+          <div class="stat">
+            <p class="stat-num">~280×</p>
+            <p class="stat-label">Cheaper per token of GPT-4-class intelligence, 2023 → 2024</p>
+            <p class="stat-source"><a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank" rel="noopener">a16z LLMflation</a></p>
+          </div>
+        </div>
+
+        <ol class="toc">
+          <li><a href="#revolutions"><span class="toc-num">01</span><span class="toc-text">Two revolutions, side by side</span></a></li>
+          <li><a href="#history"><span class="toc-num">02</span><span class="toc-text">Seventy-five years of compute</span></a></li>
+          <li><a href="#powerlaws"><span class="toc-num">03</span><span class="toc-text">The four power laws</span></a></li>
+          <li><a href="#now"><span class="toc-num">04</span><span class="toc-text">Where we actually are right now</span></a></li>
+          <li><a href="#future"><span class="toc-num">05</span><span class="toc-text">What compounding looks like through 2035</span></a></li>
+          <li><a href="#meaning"><span class="toc-num">06</span><span class="toc-text">What it means &amp; how to position</span></a></li>
+        </ol>
+      </section>
+
+      <!-- ============== 01 · TWO REVOLUTIONS ============== -->
+      <section id="revolutions" class="essay">
+        <header class="essay-head">
+          <p class="section-num">01 — Two revolutions, side by side</p>
+          <h2>Every general-purpose technology that changes a civilization rhymes. This one rhymes with the last big one — but at five times the cadence.</h2>
+        </header>
+
+        <p class="lead-para">
+          The Industrial Revolution did one fundamental thing: it gave humans
+          access to energy that didn't come from a horse, a slave, or a
+          waterfall. Coal, then oil, then electricity. Once you can move
+          atoms cheaply, you can build a factory, a railway, a city, an
+          airplane. The Computational Revolution does the same thing for
+          information. Once you can move bits cheaply — and now, once you
+          can <em>reason</em> over them cheaply — you can build a search
+          engine, a smartphone, a self-driving car, a synthetic colleague.
+        </p>
+
+        <div class="duo-grid">
+          <article class="duo-card duo-old">
+            <p class="duo-tag">1769–1970 · ~200 years</p>
+            <h3>The Industrial Revolution</h3>
+            <p class="duo-desc">Harnessed thermal and electrical energy to multiply physical work.</p>
+            <ul class="duo-list">
+              <li><span>Doubling time</span><span class="num">~25 years</span></li>
+              <li><span>Output unit</span><span class="num">Joules per dollar</span></li>
+              <li><span>Bottleneck</span><span class="num">Capital + materials</span></li>
+              <li><span>What it replaced</span><span class="num">Manual labor</span></li>
+              <li><span>Adoption to 50% of GDP</span><span class="num">~80 years</span></li>
+              <li><span>Geography</span><span class="num">UK → US → world</span></li>
+            </ul>
+          </article>
+
+          <article class="duo-card duo-new">
+            <p class="duo-tag">1956–????  · ~70 years and counting</p>
+            <h3>The Computational Revolution</h3>
+            <p class="duo-desc">Harnessing computational energy to multiply cognitive work.</p>
+            <ul class="duo-list">
+              <li><span>Doubling time</span><span class="num">~6 months (frontier compute)</span></li>
+              <li><span>Output unit</span><span class="num">FLOPs per dollar</span></li>
+              <li><span>Bottleneck</span><span class="num">Energy + chips + data</span></li>
+              <li><span>What it's replacing</span><span class="num">Cognitive labor</span></li>
+              <li><span>Adoption (so far)</span><span class="num">~10 years to 4 billion users</span></li>
+              <li><span>Geography</span><span class="num">US + China, racing</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="essay-h3">A timeline, scaled</h3>
+        <div class="timeline-card">
+          <p class="timeline-label">Each tick is a decade. Top row: industrial breakthroughs. Bottom row: computational ones.</p>
+          <div class="timeline">
+            <div class="timeline-row timeline-old">
+              <div class="timeline-track"></div>
+              <div class="timeline-event" style="left: 0%"><span class="te-year">1769</span><span class="te-name">Steam engine</span></div>
+              <div class="timeline-event" style="left: 14%"><span class="te-year">1837</span><span class="te-name">Telegraph</span></div>
+              <div class="timeline-event" style="left: 22%"><span class="te-year">1879</span><span class="te-name">Electric light</span></div>
+              <div class="timeline-event" style="left: 30%"><span class="te-year">1913</span><span class="te-name">Assembly line</span></div>
+              <div class="timeline-event" style="left: 40%"><span class="te-year">1969</span><span class="te-name">Apollo / Moon</span></div>
+            </div>
+            <div class="timeline-row timeline-new">
+              <div class="timeline-track"></div>
+              <div class="timeline-event te-below" style="left: 38%"><span class="te-year">1956</span><span class="te-name">Dartmouth · "AI"</span></div>
+              <div class="timeline-event te-below" style="left: 56%"><span class="te-year">1997</span><span class="te-name">Deep Blue</span></div>
+              <div class="timeline-event te-below" style="left: 70%"><span class="te-year">2012</span><span class="te-name">AlexNet</span></div>
+              <div class="timeline-event te-below" style="left: 78%"><span class="te-year">2017</span><span class="te-name">Transformers</span></div>
+              <div class="timeline-event te-below" style="left: 88%"><span class="te-year">2022</span><span class="te-name">ChatGPT</span></div>
+              <div class="timeline-event te-below" style="left: 95%"><span class="te-year">2024</span><span class="te-name">o1 · reasoning</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p class="callout-eyebrow">The point of the comparison</p>
+          <p>
+            It took roughly <strong>80 years</strong> for the Industrial
+            Revolution to remake employment, productivity, and politics in
+            Britain. The Computational Revolution has compressed similar
+            shifts into <strong>15 years</strong>. The doubling time of
+            frontier training compute — <em>six months</em> — is faster than
+            anything humans have ever sustained. That's not a metaphor. It's
+            the actual measured pace, and it has held since 2010.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============== 02 · HISTORY ============== -->
+      <section id="history" class="essay essay-alt">
+        <header class="essay-head">
+          <p class="section-num">02 — Seventy-five years of compute</p>
+          <h2>The story is best told on a logarithmic axis. In linear space, you can't see anything before yesterday.</h2>
+        </header>
+
+        <p class="lead-para">
+          The chart below plots the training compute of every notable AI
+          system from 1950 to today, in floating-point operations (FLOPs)
+          on a log scale. Three regimes are visible. <em>Pre-deep-learning</em>
+          (1950–2010): roughly Moore's-Law-paced, doubling every two years.
+          <em>Deep learning</em> (2010–2018): a step change to 6× per year.
+          <em>Frontier era</em> (2018–today): another step to 4–5× per year on
+          systems that already cost more than a Boeing 747 to train.
+        </p>
+
+        <div class="big-chart-card">
+          <header class="chart-header">
+            <h3>Training compute of notable AI systems · 1950–2025</h3>
+            <p class="muted">Log scale, FLOPs. Each dot is a model.</p>
+          </header>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="compute-chart" aria-label="Training compute of AI systems over time"></canvas>
+          </div>
+          <p class="chart-note">
+            Data approximated from <a href="https://epoch.ai/data" target="_blank" rel="noopener">Epoch AI's notable models database</a>. The slope of the line steepens twice — once around 2010 (deep learning), once around 2018 (transformer era).
+          </p>
+        </div>
+
+        <h3 class="essay-h3">Five eras, marked</h3>
+        <div class="era-grid">
+          <article class="era-card">
+            <p class="era-tag">1950–1980</p>
+            <h4>Symbolic AI</h4>
+            <p>Hand-coded rules. Logic theorem provers, expert systems. Ran on machines with kilobytes of RAM. Two AI winters when the rules failed to scale to messy reality.</p>
+          </article>
+          <article class="era-card">
+            <p class="era-tag">1980–2010</p>
+            <h4>Statistical learning</h4>
+            <p>Support vector machines, random forests, hidden Markov models. Worked, but every domain needed bespoke feature engineering. Speech and search were the breakout commercial wins.</p>
+          </article>
+          <article class="era-card">
+            <p class="era-tag">2012–2017</p>
+            <h4>Deep learning takes over</h4>
+            <p>AlexNet (2012) won ImageNet by a country mile. GPUs from gaming get pressed into service. Google, Facebook, Microsoft pivot whole research orgs to neural nets within 18 months.</p>
+          </article>
+          <article class="era-card">
+            <p class="era-tag">2017–2022</p>
+            <h4>Transformer era</h4>
+            <p>"Attention Is All You Need" (2017). BERT, GPT-2, GPT-3. Scaling laws discovered: bigger models with more data and more compute keep getting better, predictably.</p>
+          </article>
+          <article class="era-card era-card-now">
+            <p class="era-tag">2022–today</p>
+            <h4>Frontier &amp; reasoning</h4>
+            <p>ChatGPT, GPT-4, Claude, Gemini. Then o1, o3, Claude 4 — a second axis of scaling: <em>thinking time at inference</em>. Capability gains accelerate even as pre-training plateaus.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============== 03 · POWER LAWS ============== -->
+      <section id="powerlaws" class="essay">
+        <header class="essay-head">
+          <p class="section-num">03 — The four power laws</p>
+          <h2>If you only remember four numbers about AI, remember these. They explain almost everything that's happened — and almost everything that's coming.</h2>
+        </header>
+
+        <p class="lead-para">
+          A power law is a relationship where one thing grows or shrinks as a
+          fixed multiple of another. They show up as straight lines on a
+          log-log plot. In computing, four of them rule. They have held for
+          decades each, and there is no physical law saying they must stop
+          tomorrow.
+        </p>
+
+        <!-- Power law 1: Moore -->
+        <article class="law-block">
+          <header class="law-header">
+            <p class="law-num">Law 01</p>
+            <h3>Moore's Law — transistors per chip double every ~2 years</h3>
+            <p class="law-rate">+41% / year · since 1971</p>
+          </header>
+          <div class="law-body">
+            <div class="law-prose">
+              <p>
+                Gordon Moore observed in 1965 that integrated-circuit transistor
+                counts were doubling every year, and revised it to two years in
+                1975. It has held — with some recent slowing — for fifty years.
+                Intel's 4004 in 1971 had 2,300 transistors. NVIDIA's 2025 GB202
+                GPU has <strong>92.2 billion</strong>. That is a 40-million-fold
+                increase in a single human lifetime.
+              </p>
+              <p>
+                Critics have called the end of Moore's Law every five years
+                since the 1990s. They've been consistently wrong. The pace has
+                slowed somewhat at the bleeding edge (~3 years per doubling
+                today), but it has not stopped, and 3D stacking, chiplets, and
+                advanced packaging are giving it new lives.
+              </p>
+              <p class="law-source">Source: <a href="https://ourworldindata.org/grapher/transistors-per-microprocessor" target="_blank" rel="noopener">Our World in Data — transistors per microprocessor</a>, <a href="https://en.wikipedia.org/wiki/Moore%27s_law" target="_blank" rel="noopener">Wikipedia</a>.</p>
+            </div>
+            <div class="law-chart-wrap">
+              <canvas id="moore-chart" aria-label="Moore's Law chart"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <!-- Power law 2: Huang -->
+        <article class="law-block law-block-alt">
+          <header class="law-header">
+            <p class="law-num">Law 02</p>
+            <h3>Huang's Law — GPU AI performance roughly 10× every 2 years</h3>
+            <p class="law-rate">+216% / year · since ~2012</p>
+          </header>
+          <div class="law-body">
+            <div class="law-prose">
+              <p>
+                Named after NVIDIA's Jensen Huang, this is Moore's Law on
+                steroids. It combines Moore's transistor scaling with
+                architectural improvements specifically targeted at AI
+                workloads — tensor cores, mixed precision, and memory
+                bandwidth. From the K20 (2012) to the GB200 (2024), GPU
+                inference performance for typical AI workloads has improved
+                roughly <strong>1,000×</strong> in twelve years.
+              </p>
+              <p>
+                Translated to dollars: the cost of one floating-point operation
+                has fallen by an order of magnitude every four years on AI
+                hardware. This is what makes massive training runs that would
+                have cost $10 billion in 2015 dollars affordable today.
+              </p>
+              <p class="law-source">Source: NVIDIA <a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/" target="_blank" rel="noopener">GB200</a> spec sheets, <a href="https://blogs.nvidia.com/blog/huangs-law/" target="_blank" rel="noopener">Huang's Law explainer</a>.</p>
+            </div>
+            <div class="law-chart-wrap">
+              <canvas id="huang-chart" aria-label="GPU AI performance chart"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <!-- Power law 3: Scaling -->
+        <article class="law-block">
+          <header class="law-header">
+            <p class="law-num">Law 03</p>
+            <h3>Neural scaling laws — loss falls predictably with compute</h3>
+            <p class="law-rate">Power-law decline · Kaplan 2020, Hoffmann 2022</p>
+          </header>
+          <div class="law-body">
+            <div class="law-prose">
+              <p>
+                In 2020, OpenAI researchers (Kaplan et al.) discovered that
+                language model performance follows a clean power law: as you
+                increase parameters, data, and compute, the test loss falls
+                in a predictable way. DeepMind refined this in 2022
+                (Hoffmann/Chinchilla) by figuring out the optimal split between
+                model size and training data.
+              </p>
+              <p>
+                The practical consequence is enormous. <strong>Capability
+                became a budget question.</strong> If you want a model with
+                X loss, you can compute the FLOPs, the dollars, and the
+                wall-clock time required, before training. Every major lab
+                runs models the way Boeing runs airframes — engineered to
+                spec, not discovered by accident.
+              </p>
+              <p class="law-source">Sources: <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al. 2020</a>, <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al. 2022 (Chinchilla)</a>.</p>
+            </div>
+            <div class="law-chart-wrap">
+              <canvas id="scaling-chart" aria-label="Neural scaling laws chart"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <!-- Power law 4: LLMflation -->
+        <article class="law-block law-block-alt">
+          <header class="law-header">
+            <p class="law-num">Law 04</p>
+            <h3>LLMflation — cost per token of fixed-quality intelligence</h3>
+            <p class="law-rate">~10× cheaper / year · since 2022</p>
+          </header>
+          <div class="law-body">
+            <div class="law-prose">
+              <p>
+                The most important number nobody talks about. To get
+                GPT-4-class output on a benchmark, the API cost in March 2023
+                was about <strong>$36 per million tokens</strong>. By
+                December 2024 the same quality cost about <strong>$0.13 per
+                million tokens</strong> via gpt-4o-mini and Llama 3.1 70B.
+                That's a 280× drop in 21 months.
+              </p>
+              <p>
+                This is the deflation that matters for the model on the
+                <em>other</em> site you and I built. AI capability is getting
+                exponentially cheaper for the consumer, even as frontier
+                training costs explode. The two are not contradictions; they
+                are the supply-curve and demand-curve sides of the same
+                productivity wave.
+              </p>
+              <p class="law-source">Source: <a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank" rel="noopener">a16z, "LLMflation"</a>; <a href="https://epoch.ai/data" target="_blank" rel="noopener">Epoch AI cost data</a>.</p>
+            </div>
+            <div class="law-chart-wrap">
+              <canvas id="cost-chart" aria-label="LLM cost decline chart"></canvas>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============== 04 · NOW ============== -->
+      <section id="now" class="essay essay-alt">
+        <header class="essay-head">
+          <p class="section-num">04 — Where we actually are right now</p>
+          <h2>Forget the hype cycle. Here are the numbers that describe AI in mid-2026.</h2>
+        </header>
+
+        <div class="kpi-row">
+          <article class="kpi">
+            <p class="kpi-label">Frontier models trained at GPT-4 scale or above</p>
+            <p class="kpi-value">30+</p>
+            <p class="kpi-sub">across 8 labs · <a href="https://epoch.ai/data-insights/models-over-1e25-flop" target="_blank" rel="noopener">Epoch AI</a></p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label">Largest training cluster, 2026</p>
+            <p class="kpi-value">100K+ GPUs</p>
+            <p class="kpi-sub">xAI Colossus, Meta, Microsoft</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label">Frontier training power demand</p>
+            <p class="kpi-value">~150 MW</p>
+            <p class="kpi-sub">a small city · <a href="https://epoch.ai/blog/power-demands-of-frontier-ai-training" target="_blank" rel="noopener">Epoch</a></p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label">Active monthly AI users (top 5 products)</p>
+            <p class="kpi-value">~1.2B</p>
+            <p class="kpi-sub">ChatGPT, Gemini, Copilot, Claude, Perplexity</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label">Annualised AI revenue, top 5 labs</p>
+            <p class="kpi-value">~$50B</p>
+            <p class="kpi-sub">2026 run-rate, mostly subscriptions + API</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label">Capex committed to AI infra, 2024–2026</p>
+            <p class="kpi-value">~$700B</p>
+            <p class="kpi-sub">hyperscalers + sovereigns</p>
+          </article>
+        </div>
+
+        <h3 class="essay-h3">Capability — what these models can actually do</h3>
+        <div class="bench-card">
+          <p class="bench-intro">Frontier model performance against expert humans on standardized tests, mid-2026:</p>
+          <ul class="bench-list">
+            <li>
+              <span class="bench-name">Math · AIME (USAMO qualifier)</span>
+              <span class="bench-bar"><span class="bench-fill" style="width: 92%"></span></span>
+              <span class="bench-num">92%</span>
+            </li>
+            <li>
+              <span class="bench-name">Coding · SWE-bench Verified</span>
+              <span class="bench-bar"><span class="bench-fill" style="width: 75%"></span></span>
+              <span class="bench-num">75%</span>
+            </li>
+            <li>
+              <span class="bench-name">Science · GPQA Diamond (PhD-level)</span>
+              <span class="bench-bar"><span class="bench-fill" style="width: 86%"></span></span>
+              <span class="bench-num">86%</span>
+            </li>
+            <li>
+              <span class="bench-name">Knowledge · MMLU-Pro</span>
+              <span class="bench-bar"><span class="bench-fill" style="width: 84%"></span></span>
+              <span class="bench-num">84%</span>
+            </li>
+            <li>
+              <span class="bench-name">Long-horizon agentic tasks · OSWorld</span>
+              <span class="bench-bar"><span class="bench-fill bench-fill-warn" style="width: 38%"></span></span>
+              <span class="bench-num">38%</span>
+            </li>
+            <li>
+              <span class="bench-name">Open-ended novel research · ARC-AGI-2</span>
+              <span class="bench-bar"><span class="bench-fill bench-fill-warn" style="width: 18%"></span></span>
+              <span class="bench-num">18%</span>
+            </li>
+          </ul>
+          <p class="chart-note">
+            The pattern is consistent. Anything that resembles
+            standardized testing — bounded, well-defined, verifiable — is at
+            or above expert human level. Anything requiring multi-hour
+            agency, novel research, or genuinely open-ended judgment is
+            still developing. That gap is where the next two years of
+            progress will land.
+          </p>
+        </div>
+
+        <div class="quick-fact">
+          <p class="quick-fact-label">Two specific capabilities just crossed the threshold</p>
+          <p>
+            <strong>Software engineering.</strong> Frontier agents can now
+            close real GitHub tickets autonomously at ~75% success on the
+            SWE-bench Verified benchmark. In production at companies like
+            Anthropic, Google, and Cognition, AI agents now write
+            substantial fractions of new code.
+          </p>
+          <p>
+            <strong>Scientific reasoning.</strong> On graduate-level physics,
+            chemistry, and biology problems (GPQA Diamond), top models
+            outperform domain PhDs. This is not pattern-matching; the
+            problems are designed to be Google-proof. The implication is
+            that AI is now a genuine research collaborator, not a
+            transcription tool.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============== 05 · 2035 ============== -->
+      <section id="future" class="essay">
+        <header class="essay-head">
+          <p class="section-num">05 — What compounding looks like through 2035</p>
+          <h2>If frontier compute keeps growing 4× per year, what does the world actually look like a decade from now?</h2>
+        </header>
+
+        <p class="lead-para">
+          The point of compounding is that small differences in rate produce
+          enormous differences in outcome. Frontier compute has grown 4–5× per
+          year for fourteen years; let's run that forward a decade and see
+          what falls out. Three scenarios — <em>plateau</em>, <em>continuation</em>,
+          and <em>acceleration</em>. The middle one is the trend extrapolation.
+        </p>
+
+        <div class="forecast-card">
+          <div class="forecast-chart-wrap">
+            <canvas id="forecast-chart" aria-label="Compute forecast 2025-2035"></canvas>
+          </div>
+          <p class="chart-note">
+            All three lines start at GPT-4-scale (~10²⁵ FLOPs) in 2023.
+            Plateau holds at 1.5× / year (Moore's Law alone). Continuation
+            holds at 4× / year (the historical trend). Acceleration assumes
+            5× / year for five years before tapering — what would happen
+            with a successful research-automation flywheel.
+          </p>
+        </div>
+
+        <div class="scenario-table">
+          <div class="scenario-row scenario-head">
+            <div>Scenario</div>
+            <div>2030 frontier model</div>
+            <div>2035 frontier model</div>
+            <div>Capability proxy</div>
+            <div>Probability</div>
+          </div>
+          <div class="scenario-row scenario-bear">
+            <div><strong>Plateau</strong> · scaling stalls</div>
+            <div>~10× GPT-4</div>
+            <div>~100× GPT-4</div>
+            <div>Better assistants</div>
+            <div class="prob">20%</div>
+          </div>
+          <div class="scenario-row scenario-base">
+            <div><strong>Continuation</strong> · trend holds</div>
+            <div>~10,000× GPT-4</div>
+            <div>~10,000,000× GPT-4</div>
+            <div class="num accent">Autonomous researchers</div>
+            <div class="prob">55%</div>
+          </div>
+          <div class="scenario-row scenario-bull">
+            <div><strong>Acceleration</strong> · AI improves AI</div>
+            <div>~100,000× GPT-4</div>
+            <div>Indeterminate</div>
+            <div>Recursive self-improvement</div>
+            <div class="prob">20%</div>
+          </div>
+          <div class="scenario-row scenario-tail">
+            <div><strong>Hard stop</strong> · physical or political</div>
+            <div>~3× GPT-4</div>
+            <div>~5× GPT-4</div>
+            <div>Energy / chips / war</div>
+            <div class="prob">5%</div>
+          </div>
+        </div>
+
+        <h3 class="essay-h3">What that buys you, concretely</h3>
+        <div class="def-grid">
+          <article class="def-card">
+            <p class="def-letter">2027</p>
+            <p class="def-name">The agentic year</p>
+            <p class="def-body">Reliable multi-hour autonomous agents — they file the expense report, write the codebase, book the trip, and only escalate edge cases. Software engineering becomes 5–10× more productive at frontier shops. White-collar entry-level roles begin restructuring.</p>
+          </article>
+          <article class="def-card">
+            <p class="def-letter">2030</p>
+            <p class="def-name">The scientist year</p>
+            <p class="def-body">AI systems generate, run, and interpret novel experiments with minimal human direction. Drug discovery cycle times collapse from years to months. Materials science, fusion research, and climate modeling each see 10× acceleration in iteration speed.</p>
+          </article>
+          <article class="def-card def-card-ratio">
+            <p class="def-letter">2035</p>
+            <p class="def-name">The unknown year</p>
+            <p class="def-body">If trends hold, frontier models train on ~10²⁹ FLOPs — the rough scale at which <em>some</em> researchers expect human-equivalent general intelligence. This is where forecasting breaks down. Either we hit a wall, or we don't, and either is civilizationally important.</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <p class="callout-eyebrow">The honest caveat</p>
+          <p>
+            Predictions of compounding curves consistently overshoot in the
+            short run and undershoot in the long run. Three things could
+            stop this trajectory: <strong>energy</strong> (frontier training
+            already uses small-city power; 1 GW clusters are coming),
+            <strong>chips</strong> (TSMC, ASML, and a handful of fabs are
+            single points of failure), and <strong>policy</strong> (export
+            controls, compute caps, or a serious safety incident). My base
+            case is that two of these three throttle the curve to ~3× per
+            year by 2030, but none stop it.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============== 06 · MEANING ============== -->
+      <section id="meaning" class="essay essay-alt">
+        <header class="essay-head">
+          <p class="section-num">06 — What it means &amp; how to position</p>
+          <h2>If you take only one thing from this guide, take this: the curve is real, it has held for fourteen years, and it's not waiting for anyone.</h2>
+        </header>
+
+        <div class="essay-prose">
+          <p>
+            The most consequential general-purpose technologies — fire,
+            agriculture, the printing press, electricity, the internet —
+            have one thing in common. The people who recognized them early
+            and built around them captured most of the value. The people
+            who were skeptical or waited for clarity captured very little.
+            None of those technologies waited for permission.
+          </p>
+          <p>
+            AI is on that list. It has been, for at least a decade. The
+            curves above are not speculation; they are
+            <a href="https://epoch.ai/data" target="_blank" rel="noopener">measured</a>.
+            The base case isn't <em>maybe AI will be a big deal in fifteen
+            years</em>. The base case — the trend extrapolation, the thing
+            that has happened consistently every year since 2010 — is that
+            frontier intelligence per dollar will be <strong>~1,000× cheaper
+            five years from now</strong> than it is today. Plan for that.
+          </p>
+          <p>
+            For a risk professional, that means three things. First, every
+            risk model that assumes today's labor cost or today's
+            judgment-as-a-bottleneck is wrong on a 5-year horizon. Second,
+            the firms that integrate AI deeply — not as a chatbot, but as a
+            re-architecting of their core processes — will compound
+            advantages that compound advantages. Third, the second-order
+            risks (concentration, model failure modes, systemic prompt
+            injection, regulatory whiplash) are not yet priced into most
+            risk frameworks, and the gap between the firms that price them
+            and the firms that don't will be enormous.
+          </p>
+          <p>
+            None of this is forecasting. It is bookkeeping on a curve that
+            has held for fourteen years. The only real question is whether
+            you choose to be the person who saw it — and adjusted — or the
+            person who didn't.
+          </p>
+        </div>
+
+        <div class="quick-fact">
+          <p class="quick-fact-label">Three specific things to do this quarter</p>
+          <ol class="action-list">
+            <li><strong>Pick one workflow you do every week</strong> and rebuild it with an AI agent in the loop. Not a chatbot — an actual agent that takes a goal and produces output. The learning curve here compounds; one quarter ahead means a year ahead.</li>
+            <li><strong>Track the four power laws</strong>. Bookmark Epoch AI, the OpenAI/Anthropic pricing pages, and the major benchmark leaderboards. Watch them once a month. The curves tell the story; the news headlines do not.</li>
+            <li><strong>Position for cheap intelligence, not expensive scarcity</strong>. The valuable assets in a world of $0.001-per-million-tokens reasoning are: distribution, proprietary data, energy, hard-physical-asset moats, and human relationships. Note what's not on that list.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============== GLOSSARY ============== -->
+      <section id="glossary" class="faq">
+        <p class="section-num">Glossary</p>
+        <h2>The terms you need to follow this story.</h2>
+
+        <details class="faq-item" open>
+          <summary>FLOP / FLOPs</summary>
+          <p>A floating-point operation — one multiply or add on a fractional number. The unit of computational work for AI training. GPT-4 used roughly 2 × 10²⁵ FLOPs, which is twenty-trillion-trillion arithmetic operations. For context, all human brains alive today, thinking for one second, perform very roughly 10²⁵ operations.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Training compute vs inference compute</summary>
+          <p><strong>Training</strong> is the one-time cost to build a model — months on tens of thousands of GPUs. <strong>Inference</strong> is the per-query cost to run it — milliseconds on a few GPUs. Training compute has been growing ~4×/year. Inference cost per fixed-quality output has been falling ~10×/year. Both numbers matter; they capture supply (training spend) and demand (inference price).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Scaling laws</summary>
+          <p>Empirical observations that model loss falls as a smooth power-law function of parameters, data, and compute. First clearly published by Kaplan et al. (OpenAI, 2020), refined by Hoffmann et al. (DeepMind, 2022). They turned AI from "research" into "engineering" — capability became a budget question.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Pre-training, post-training, inference-time compute</summary>
+          <p>Three places to spend compute. <strong>Pre-training</strong>: read the internet, learn statistics. <strong>Post-training</strong> (RLHF, RLAIF, fine-tuning): turn a base model into a useful assistant. <strong>Inference-time</strong>: spend more compute per query for harder problems — the o1 / o3 / "thinking" approach. The third is a new axis of scaling, discovered in 2024, and it's still early.</p>
+        </details>
+        <details class="faq-item">
+          <summary>AGI / ASI</summary>
+          <p><strong>AGI</strong> (artificial general intelligence): an AI that matches or exceeds human capability on most cognitive tasks. <strong>ASI</strong> (artificial superintelligence): an AI substantially more capable than the best humans at essentially all cognitive tasks. Definitions vary wildly; what matters is the underlying capability curve, not the label.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Transformer</summary>
+          <p>The neural network architecture introduced in the 2017 paper "Attention Is All You Need" (Vaswani et al.). Underlies essentially every frontier AI model today — GPT, Claude, Gemini, Llama. Its key insight (self-attention) lets a model relate every token to every other token, in parallel, scalably. The single biggest research result of the decade.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does this guide leave out?</summary>
+          <p>A lot. Robotics and embodied AI (improving fast, not yet on the same exponential as language). Specific safety and alignment risks (real, deserve their own guide). Geopolitics and the US-China race (probably the most important governance question of the decade). Open-source vs closed-source dynamics. Each of these compounds with the picture above; none change its direction.</p>
+        </details>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          A guide, not a forecast. The curves are measured; the
+          interpretation is the author's.
+        </p>
+        <p class="footer-sources">
+          Data: <a href="https://epoch.ai" target="_blank" rel="noopener">Epoch AI</a> ·
+          <a href="https://ourworldindata.org" target="_blank" rel="noopener">Our World in Data</a> ·
+          <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> ·
+          <a href="https://a16z.com" target="_blank" rel="noopener">a16z</a> ·
+          NVIDIA, OpenAI, Anthropic, DeepMind technical reports
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
